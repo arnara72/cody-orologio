@@ -7,127 +7,60 @@
   <style>
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: #0f172a;
-      color: #ffffff;
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      background: #0f172a; color: #ffffff;
       font-family: "Verdana", "Segoe UI", sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px;
-      user-select: none;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 12px; user-select: none;
     }
     #top-bar {
-      width: 100%;
-      max-width: 700px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      width: 100%; max-width: 700px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
     }
     .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-level {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 2px solid #334155;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #1e293b; color: #cbd5e1; border: 2px solid #334155;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-level.active { background: #1e73be; color: #ffffff; border-color: #38bdf8; }
     #score-badge {
-      background: #1e293b;
-      border: 2px solid #f59e0b;
-      color: #fbbf24;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
+      background: #1e293b; border: 2px solid #f59e0b; color: #fbbf24;
+      padding: 5px 13px; border-radius: 999px; font-weight: 800; font-size: 14px;
     }
     #cody-header {
-      width: 100%;
-      max-width: 700px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(30, 41, 59, 0.92);
-      border: 2px solid #1e73be;
-      border-radius: 20px;
-      padding: 8px 14px;
-      margin-bottom: 12px;
+      width: 100%; max-width: 700px; display: flex; align-items: center; gap: 12px;
+      background: rgba(30, 41, 59, 0.92); border: 2px solid #1e73be;
+      border-radius: 20px; padding: 8px 14px; margin-bottom: 12px;
     }
     #cody-3d-box {
-      width: 76px;
-      height: 76px;
-      border-radius: 16px;
-      background: #0b1120;
-      border: 2px solid #38bdf8;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 76px; height: 76px; border-radius: 16px; background: #0b1120;
+      border: 2px solid #38bdf8; overflow: hidden; flex-shrink: 0;
     }
     #cody-msg { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.35; }
     #btn-hint {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 14px;
-      padding: 9px 13px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: #38bdf8; color: #0f172a; border: none; border-radius: 14px;
+      padding: 9px 13px; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
     }
     #clock-card {
-      width: 100%;
-      max-width: 700px;
-      background: #1e293b;
-      border-radius: 24px;
-      padding: 16px;
-      border: 2px solid #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
+      width: 100%; max-width: 700px; background: #1e293b; border-radius: 24px;
+      padding: 16px; border: 2px solid #334155;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
     }
     #clock-canvas {
-      background: #0b1120;
-      border-radius: 50%;
-      border: 4px solid #38bdf8;
+      background: #0b1120; border-radius: 50%; border: 4px solid #38bdf8;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     #legend-row {
-      display: flex;
-      gap: 16px;
-      font-size: 13px;
-      font-weight: 700;
+      display: flex; gap: 16px; font-size: 13px; font-weight: 700;
     }
     #choices-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 100%;
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%;
     }
     .time-btn {
-      min-width: 135px;
-      background: #e67e22;
-      color: #ffffff;
-      border: none;
-      border-bottom: 5px solid #b45309;
-      border-radius: 16px;
-      padding: 13px 20px;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.2s;
+      min-width: 135px; background: #e67e22; color: #ffffff; border: none;
+      border-bottom: 5px solid #b45309; border-radius: 16px;
+      padding: 13px 20px; font-size: 24px; font-weight: 800; letter-spacing: 1px;
+      cursor: pointer; transition: transform 0.12s, background 0.2s;
     }
     .time-btn:active { transform: translateY(3px); }
     .time-btn.right { background: #16a34a; border-bottom-color: #15803d; }
@@ -175,19 +108,28 @@
 
     function parla(testo) {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(testo.toLowerCase());
-      u.lang = "it-IT";
-      u.rate = 0.9;
-      u.pitch = 1.15;
-      const voci = window.speechSynthesis.getVoices();
-      const vociIta = voci.filter(v => v.lang && v.lang.toLowerCase().startsWith("it"));
-      const vIta = vociIta.find(v => /elsa|alice|isabella|federica|google italiano|female|donna/i.test(v.name)) || vociIta[0];
-      if (vIta) u.voice = vIta;
-      u.onstart = () => { staParlando = true; };
-      u.onend = () => { staParlando = false; };
-      u.onerror = () => { staParlando = false; };
-      window.speechSynthesis.speak(u);
+      const avvia = () => {
+        const u = new SpeechSynthesisUtterance(testo.toLowerCase());
+        window.utteranceCorrente = u;
+        u.lang = "it-IT";
+        u.rate = 0.85;
+        u.pitch = 1.12;
+        const voci = window.speechSynthesis.getVoices();
+        const vociIta = voci.filter(v => v.lang && v.lang.toLowerCase().startsWith("it"));
+        const vIta = vociIta.find(v => /elsa|alice|isabella|federica|google italiano|female|donna/i.test(v.name)) || vociIta[0];
+        if (vIta) u.voice = vIta;
+        u.onstart = () => { staParlando = true; };
+        u.onend = () => { staParlando = false; };
+        u.onerror = () => { staParlando = false; };
+        window.speechSynthesis.speak(u);
+      };
+
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        setTimeout(avvia, 90);
+      } else {
+        avvia();
+      }
     }
 
     if ('speechSynthesis' in window) {
@@ -210,13 +152,11 @@
       const cx = 115, cy = 115, r = 102;
       ctx.clearRect(0, 0, 230, 230);
 
-      // Quadrante
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fillStyle = "#0f172a";
       ctx.fill();
 
-      // Tacche minuti
       for (let i = 0; i < 60; i++) {
         const ang = (i * Math.PI) / 30 - Math.PI / 2;
         const inner = i % 5 === 0 ? r - 12 : r - 6;
@@ -228,7 +168,6 @@
         ctx.stroke();
       }
 
-      // Numeri
       ctx.font = "800 18px Verdana, sans-serif";
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
@@ -240,7 +179,6 @@
         ctx.fillText(num.toString(), nx, ny);
       }
 
-      // Lancetta ore (arancio corta)
       const angOre = (((h % 12) + m / 60) * Math.PI) / 6 - Math.PI / 2;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -250,7 +188,6 @@
       ctx.lineCap = "round";
       ctx.stroke();
 
-      // Lancetta minuti (azzurra lunga)
       const angMin = (m * Math.PI) / 30 - Math.PI / 2;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -260,7 +197,6 @@
       ctx.lineCap = "round";
       ctx.stroke();
 
-      // Perno centrale
       ctx.beginPath();
       ctx.arc(cx, cy, 6, 0, Math.PI * 2);
       ctx.fillStyle = "#fbbf24";
@@ -309,17 +245,17 @@
         stelle++;
         starsEl.textContent = stelle;
         esulta = true;
-        setTimeout(() => { esulta = false; }, 1600);
+        setTimeout(() => { esulta = false; }, 1800);
 
         const frase = fraseVoceOra(oreCorrette, minutiCorretti);
         msgEl.textContent = "BRAVISSIMO! " + frase.toUpperCase() + "! 🎉";
-        parla("Bravissimo! " + frase);
+        parla("Bravissimo!");
 
-        setTimeout(() => nuovaSfida(true), 2200);
+        setTimeout(() => nuovaSfida(true), 3000);
       } else {
         btn.classList.add("wrong");
         msgEl.textContent = "GUARDA BENE LA LANCETTA CORTA DELLE ORE! 💪";
-        parla("Riprova! Guarda la lancetta corta arancione!");
+        parla("Riprova!");
       }
     }
 
@@ -342,94 +278,65 @@
     function initMiniCody() {
       const box = document.getElementById("cody-3d-box");
       if (!box || !window.THREE) return;
-
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0b1120);
-
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
       camera.position.set(0, 0.25, 3.8);
-
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(76, 76);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       box.appendChild(renderer.domElement);
-
       scene.add(new THREE.AmbientLight(0xffffff, 0.8));
       const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.0);
       keyLight.position.set(3, 5, 4);
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x1e73be, 1.8);
-      rimLight.position.set(-4, 2, -3);
-      scene.add(rimLight);
-
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.1 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.4 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.3, metalness: 0.4 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.3 });
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-
       const robot = new THREE.Group();
       scene.add(robot);
-
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 0.25, 0);
       robot.add(headGroup);
-
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 24), bodyMat);
       head.scale.set(1.12, 0.92, 0.96);
       headGroup.add(head);
-
       const visor = new THREE.Mesh(new THREE.SphereGeometry(0.82, 24, 24, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.3, Math.PI * 0.4), darkMat);
       visor.scale.set(1.13, 0.93, 0.98);
       visor.rotation.y = Math.PI * 0.5;
       headGroup.add(visor);
-
       const eyeGeo = new THREE.CapsuleGeometry(0.085, 0.14, 6, 12);
       const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
       leftEye.position.set(-0.26, 0.06, 0.85);
       headGroup.add(leftEye);
-
       const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
       rightEye.position.set(0.26, 0.06, 0.85);
       headGroup.add(rightEye);
-
       const mouth = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.18, 6, 10), eyeMat);
       mouth.rotation.z = Math.PI / 2;
       mouth.position.set(0, -0.16, 0.85);
       headGroup.add(mouth);
-
       const earGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.14, 18);
       earGeo.rotateZ(Math.PI / 2);
       const leftEar = new THREE.Mesh(earGeo, accentMat);
       leftEar.position.set(-0.96, 0, 0);
       headGroup.add(leftEar);
-
       const rightEar = new THREE.Mesh(earGeo, accentMat);
       rightEar.position.set(0.96, 0, 0);
       headGroup.add(rightEar);
-
       const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.35, 10), accentMat);
       antennaStem.position.set(0, 0.9, 0);
       headGroup.add(antennaStem);
-
       const antennaBall = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), eyeMat);
       antennaBall.position.set(0, 1.1, 0);
       headGroup.add(antennaBall);
-
       const clock = new THREE.Clock();
       function animate() {
         requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
-
         robot.position.y = esulta ? Math.abs(Math.sin(t * 10)) * 0.28 : Math.sin(t * 2.5) * 0.06;
         headGroup.rotation.y = esulta ? Math.sin(t * 12) * 0.35 : Math.sin(t * 1.1) * 0.18;
-
-        const blink = t % 4.0;
-        const sy = (blink > 3.85 && blink < 3.96) ? 0.1 : 1;
-        leftEye.scale.y = sy;
-        rightEye.scale.y = sy;
-
         mouth.scale.x = staParlando ? (1 + Math.abs(Math.sin(t * 18)) * 2.2) : 1;
-
         renderer.render(scene, camera);
       }
       animate();
